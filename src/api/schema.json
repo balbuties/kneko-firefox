@@ -14,7 +14,7 @@
         "name": "looks",
         "type": "function",
         "async": true,
-        "description": "The person's own pictures in the folder looks of the profile.",
+        "description": "The pictures: the person's own in the folder looks of the profile, else those of Kneko.",
         "parameters": []
       },
       {

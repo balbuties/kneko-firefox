@@ -70,13 +70,17 @@ files["newtab.html"] = f"""<!doctype html>
 </html>
 """
 # A new number whenever something changed: Firefox reads the add-on again only then.
-number = int(hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:7], 16)
+LOOKS = os.path.join(LIGHT, "assets", "looks")
+looks = {name: open(os.path.join(LOOKS, name), "rb").read() for name in sorted(os.listdir(LOOKS))}
+number = int(hashlib.sha256(json.dumps(files, sort_keys=True).encode() + b"".join(looks.values())).hexdigest()[:7], 16)
 manifest = json.loads(files["manifest.json"]); manifest["version"] = version = f'{manifest["version"]}.{number}'
 files["manifest.json"] = json.dumps(manifest, indent=2) + "\n"
 
 if os.path.isdir(OUT): shutil.rmtree(OUT)
 for name, text in files.items():
     path = os.path.join(OUT, name); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "w", encoding="utf-8", newline="\n").write(text)
+os.makedirs(os.path.join(OUT, "looks"))
+for name, data in looks.items(): open(os.path.join(OUT, "looks", name), "wb").write(data)
 os.makedirs(os.path.join(OUT, "icons"))
 for size in (48, 128): shutil.copy(os.path.join(LIGHT, f"assets/icons/kneko-{size}.png"), os.path.join(OUT, f"icons/{size}.png"))
 shutil.copy(os.path.join(LIGHT, "assets/icons/kneko.ico"), os.path.join(FIREFOX, "kneko/kneko.ico"))  # for the shortcut

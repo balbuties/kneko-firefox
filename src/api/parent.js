@@ -48,8 +48,14 @@ function isValid(look) {
     Array.isArray(look.center) && look.center.length === 2 && look.center.every(c => c >= 0 && c <= 1);
 }
 
-async function ownLook(slot) {
-  const file = PathUtils.join(PathUtils.profileDir, "looks", String(slot));
+// The person's own picture in this place, else the one that comes with Kneko.
+async function lookAt(slot) {
+  const kneko = PathUtils.join(Services.dirsvc.get("GreD", Ci.nsIFile).path, "kneko", "newtab");
+  return (await readLook(PathUtils.profileDir, slot)) ?? readLook(kneko, slot);
+}
+
+async function readLook(folder, slot) {
+  const file = PathUtils.join(folder, "looks", String(slot));
   try {
     if ((await IOUtils.stat(file + ".json")).size > MAX_DESCRIPTION) return null;
     if ((await IOUtils.stat(file + ".png")).size > MAX_PICTURE) return null;
@@ -87,7 +93,7 @@ this.kneko = class extends ExtensionAPI {
     return {
       kneko: {
         icons: urls => Promise.all(urls.map(savedIcon)),
-        looks: async () => (await Promise.all(SLOTS.map(ownLook))).filter(Boolean),
+        looks: async () => (await Promise.all(SLOTS.map(lookAt))).filter(Boolean),
         sleep: async () => Sleep.state(),
         setSleep: async minutes => {
           Sleep.setMinutes(minutes);

@@ -45,6 +45,12 @@ Good to know
   in step 3. Then delete C:\Kneko Firefox if it is still there.
 
 
+The pictures of Reze and Sandrone are fan art, made for a hobby and not for money.
+Reze is a character of the manga Chainsaw Man by Tatsuki Fujimoto, Sandrone one
+of the game Genshin Impact by HoYoverse. The characters and the artwork the
+pictures are based on belong to their creators.
+Is one yours, and you want it credited or removed? Write to us at the address below.
+
 Kneko is made from Firefox by Mozilla. It isn't made, checked or supported by
 Mozilla. Firefox is a trademark of the Mozilla Foundation.
 

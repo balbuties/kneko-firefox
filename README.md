@@ -6,7 +6,7 @@ bookmarks around her, tabs that go to sleep, and pages saved as study notes.
 
 ## Download
 
-**[Download Kneko for Firefox](https://github.com/balbuties/kneko-firefox/releases/download/v1.0/Kneko-Firefox-1.0.zip)** (ZIP, 64-bit Windows 10 and 11), unpack it and follow
+**[Download Kneko for Firefox](https://github.com/balbuties/kneko-firefox/releases/download/v1.1/Kneko-Firefox-1.1.zip)** (ZIP, 64-bit Windows 10 and 11), unpack it and follow
 `READ ME FIRST.txt`: you get Firefox ESR from Mozilla, install it in a new folder and copy Kneko's files into
 it. The Firefox that you use now stays as it is. Other versions are on the [download page](https://github.com/balbuties/kneko-firefox/releases).
 
@@ -20,6 +20,8 @@ Kneko is made from Firefox by Mozilla. It isn't made, checked or supported by Mo
 
 License: MIT (`LICENSE`), like Kneko Light and [Gunwale](https://github.com/Hansolox80/gunwale), which it is
 based on. `src/window/brandings.ftl` comes from Firefox: Mozilla Public License 2.0.
+The pictures of Reze, Reze 2 and Sandrone, from `assets/looks` of Kneko Light, are fan art and not under the MIT License: the
+characters and the artwork they are based on belong to their creators.
 
 ## The new tab page
 
@@ -35,7 +37,7 @@ Put it together again after a change, with Kneko Firefox closed:
 other add-ons stays on. It has to be put in again after Firefox itself was installed again.
 The version is put in before the first window opens: replacing the add-on closes its pages, and with only
 the homepage open the browser would end with them (`tests/up.py`).
-Whoever has own pictures and never chose sees the first of them, not Cream (`sceneOf` in `ntp.js`). Own pictures live in `profile\looks` (`1.png` + `1.json`, up to 3) and are never part of the add-on.
+Whoever never chose sees the first picture (`sceneOf` in `ntp.js`). The three pictures come from `assets/looks` of Kneko Light. Own ones in `profile\looks` (`1.png` + `1.json`, up to 3) take their places and never leave the computer.
 
 ## Memory Saver
 
@@ -95,7 +97,7 @@ the drop it waits for the end of the tab's transition, so `transition: none` lea
 
 ## The download
 
-`pack.py` puts the ZIP together, and `package/` has its steps and the text of the release. The tag `v1.0` on
+`pack.py` puts the ZIP together, and `package/` has its steps and the text of the release. The tag `v1.1` on
 GitHub builds it, follows the steps in a new Firefox ESR next to a usual Firefox (`tests/package.py`) and
 publishes it. Firefox and Prism's add-on are never part of it, and neither is a script that downloads or
 opens a program: antivirus software takes that for malware.
