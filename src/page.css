@@ -1,0 +1,20 @@
+/* What Kneko Light keeps at the top of its styles.css, for a page without its own toolbar. */
+:root {
+  --chrome-h: 0px;
+  --ctl-h: 30px;
+  --gap: 6px;
+  --ntp-dim: 0;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Firefox has its own settings page for the rest. */
+#ntp .ntp-drawer-foot {
+  display: none;
+}

@@ -1,0 +1,3 @@
+
+try { const { NativeManifests: N } = ChromeUtils.importESModule("resource://gre/modules/NativeManifests.sys.mjs"); N.init();
+N._lookup = async (type, name, context) => { const path = "@HOST@"; const m = await N._tryPath(type, path, name, context, true); return m ? { path, manifest: m } : null; }; } catch (e) { Cu.reportError(e); }

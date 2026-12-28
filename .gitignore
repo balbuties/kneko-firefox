@@ -1,0 +1,9 @@
+__pycache__/
+/kneko/
+# What the tests leave behind
+/tests/ff_*/
+/tests/ffnotes*/
+/tests/ffdl/
+/tests/*.png
+/tests/fakefox/got.txt
+/tests/fakefox/host.json

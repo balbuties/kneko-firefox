@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "Kneko new tab",
+  "version": "1.0",
+  "description": "A pixel girl in a ring of your bookmarks. Everything stays on this computer.",
+  "browser_specific_settings": { "gecko": { "id": "newtab@kneko.local", "strict_min_version": "153.0" } },
+  "incognito": "not_allowed",
+  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["bookmarks", "menus", "search", "storage", "unlimitedStorage"],
+  "background": { "scripts": ["texts.js", "first.js", "notes/menu.js"], "persistent": false },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "chrome_settings_overrides": { "homepage": "newtab.html" },
+  "experiment_apis": {
+    "kneko": {
+      "schema": "api/schema.json",
+      "parent": { "scopes": ["addon_parent"], "events": ["startup"], "paths": [["kneko"]], "script": "api/parent.js" }
+    }
+  }
+}

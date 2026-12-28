@@ -1,0 +1,65 @@
+[
+  {
+    "namespace": "kneko",
+    "description": "The few things a normal add-on can't ask Firefox for. They read, put idle tabs to sleep and save notes.",
+    "functions": [
+      {
+        "name": "icons",
+        "type": "function",
+        "async": true,
+        "description": "The icons that Firefox has already saved for these pages, as data addresses. Never loads anything.",
+        "parameters": [{ "name": "urls", "type": "array", "maxItems": 40, "items": { "type": "string", "maxLength": 4096 } }]
+      },
+      {
+        "name": "looks",
+        "type": "function",
+        "async": true,
+        "description": "The person's own pictures in the folder looks of the profile.",
+        "parameters": []
+      },
+      {
+        "name": "sleep",
+        "type": "function",
+        "async": true,
+        "description": "After how many minutes idle tabs sleep, and how many are awake and asleep.",
+        "parameters": []
+      },
+      {
+        "name": "setSleep",
+        "type": "function",
+        "async": true,
+        "description": "Changes the minutes; 0 is never.",
+        "parameters": [{ "name": "minutes", "type": "integer", "minimum": 0, "maximum": 60 }]
+      },
+      {
+        "name": "sleepNow",
+        "type": "function",
+        "async": true,
+        "description": "Puts every tab to sleep that may sleep.",
+        "parameters": []
+      },
+      {
+        "name": "saveNote",
+        "type": "function",
+        "async": true,
+        "description": "Saves the article of a tab as a new Markdown file in the notes folder, and says so in that tab.",
+        "parameters": [
+          { "name": "tabId", "type": "integer" },
+          {
+            "name": "texts",
+            "type": "object",
+            "properties": { "saved": { "type": "string" }, "nothing": { "type": "string" }, "failed": { "type": "string" }, "show": { "type": "string" } }
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "name": "onPointer",
+        "type": "function",
+        "description": "The mouse moves over the toolbars above this page.",
+        "parameters": [{ "name": "x", "type": "number" }, { "name": "y", "type": "number" }]
+      }
+    ]
+  }
+]

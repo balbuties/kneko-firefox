@@ -1,0 +1,118 @@
+/* Everything in one bar: the address stands in the tab in front (line.sys.mjs sets the attribute
+   kneko-line and measures the buttons). Without the attribute Firefox's own two bars are back:
+   in "Customize toolbar", with tabs at the side, in narrow windows and in small windows of websites. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+#kneko-site { display: none; }
+:root[kneko-line] {
+  --k-row: 52px;
+  --k-front: clamp(250px, 36vw, 480px);
+
+  /* The two bars lie on each other: tabs below, buttons above. */
+  #TabsToolbar { height: var(--k-row) !important; }
+  #TabsToolbar > .titlebar-spacer[type="pre-tabs"] { display: none !important; }
+  #TabsToolbar > .titlebar-spacer[type="post-tabs"] { width: 20px !important; margin-inline-start: var(--k-right, 0px); }
+  #firefox-view-button { margin-inline-start: 4px !important; }
+  #tabbrowser-tabs { margin-inline-start: var(--k-left, 0px) !important; border: 0 !important; padding: 0 !important; }
+  #nav-bar {
+    height: var(--k-row) !important;
+    margin-block: calc(-1 * var(--k-row)) 0 !important;
+    margin-inline: var(--k-start, 0px) var(--k-end, 0px) !important;
+    padding: 8px 0 0 !important;
+    pointer-events: none;
+    -moz-window-dragging: default !important;
+  }
+  #nav-bar { background: none !important; border: 0 !important; box-shadow: none !important; }
+  /* A theme with a picture: the whole bar gets the theme's own colour for buttons and address. */
+  &[lwtheme] #TabsToolbar { background: var(--toolbar-background-color) !important; color: var(--toolbar-text-color) !important; }
+  &[lwtheme] .tabbrowser-tab:not([selected]) { color: var(--toolbar-text-color) !important; }
+  #nav-bar-customization-target > *, #nav-bar > :not(#nav-bar-customization-target) {
+    pointer-events: auto;
+    -moz-window-dragging: no-drag;
+  }
+  #nav-bar toolbarspring { display: none !important; }
+  /* Its place is the tabs' place; the address itself floats over the tab in front. */
+  #urlbar-container {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 260px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    -moz-window-dragging: default !important;
+  }
+
+  /* Tabs */
+  .tabbrowser-tab:not([selected], [pinned]) { --tab-max-width: 170px; }
+  .tabbrowser-tab[fadein]:not([selected], [pinned]) { min-width: 46px !important; }
+  /* Stays in sight when the tabs scroll. Not while a tab is dragged: Firefox
+     places them itself then, and waits for the end of its transition after the drop. */
+  #tabbrowser-tabs:not([movingtab]) .tabbrowser-tab[selected] { position: sticky !important; inset-inline: 0; z-index: 2; transition: none !important; }
+  .tabbrowser-tab[selected] {
+    --tab-max-width: var(--k-front);
+    flex: 0 1 var(--k-front) !important;
+    min-width: 300px !important;
+    .tab-background { anchor-name: --k-tab; }
+    .tab-label-container { anchor-name: --k-place; display: flex !important; flex: 1 !important; min-width: 0; height: 20px; }
+    .tab-content { justify-content: flex-start !important; }
+    /* Always an icon: it is the place to drag the tab and to open its menu. */
+    &:not([image], [busy], [pinned]) .tab-icon-image { display: flex !important; content: url("chrome://global/skin/icons/defaultFavicon.svg"); }
+  }
+  &:not(:has(#tabbrowser-tabs[movingtab])) .tabbrowser-tab[selected] .tab-label-container { opacity: 0; }
+  &:has(#tabbrowser-tabs[movingtab]) #urlbar { visibility: hidden; }
+
+  #urlbar {
+    pointer-events: auto;
+    -moz-window-dragging: no-drag;
+    position: absolute !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    width: auto !important;
+    top: calc(anchor(--k-tab top) + 3px) !important;
+    left: calc(anchor(--k-place left) - 6px) !important;
+    right: calc(anchor(--k-place right) - 2px) !important;
+    position-anchor: --k-place;
+    --urlbar-min-height: 30px;
+    --urlbar-height: 30px;
+    --urlbar-container-height: 30px;
+  }
+  #urlbar:not([focused], [open]) > .urlbar-background { background: transparent !important; border-color: transparent !important; }
+  #urlbar:not([focused], [open]):hover > .urlbar-background { background: var(--k-hover, color-mix(in srgb, currentColor 8%, transparent)) !important; }
+  /* Suggestions need more room than the tab has. */
+  #urlbar[open] {
+    right: auto !important;
+    left: max(8px, min(anchor(--k-place left) - 6px, 100vw - max(600px, var(--k-front)) - 8px)) !important;
+    width: min(max(600px, var(--k-front)), 100vw - 16px) !important;
+    height: auto !important;
+  }
+
+  /* The name of the website and its title, until somebody clicks. */
+  .urlbar-input-box { position: relative; }
+  #kneko-site {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    gap: 9px;
+    overflow: hidden;
+    white-space: nowrap;
+    pointer-events: none;
+    b { flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    span { overflow: hidden; text-overflow: ellipsis; opacity: .75; }
+  }
+  &[kneko-site] #urlbar[pageproxystate="valid"]:not([focused], [open]) {
+    #kneko-site { display: flex; }
+    #urlbar-input, #urlbar-scheme { opacity: 0 !important; }
+  }
+}
+/* "Find in page" opens under the bar, never at the bottom of the window. */
+.browserContainer > findbar {
+  order: -1;
+  border-top: 0 !important;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent) !important;
+  transition-property: margin-top, visibility !important;
+  &[hidden] { margin-bottom: 0 !important; margin-top: -41px !important; }
+}
+/* Our own page needs no sign that it belongs to an add-on. */
+:root[kneko-home] #identity-box { display: none !important; }
+}

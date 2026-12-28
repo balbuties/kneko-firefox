@@ -1,0 +1,10 @@
+src=open("ol1.py").read(); i=src.index("f=Fox("); exec(src[:i].replace("8530","8542"))
+f=Fox("fc",2996,looks=False,prefs={"ui.systemUsesDarkTheme":0})
+try:
+    time.sleep(2); f.chrome("gBrowser.selectedTab=gBrowser.addTrustedTab('http://localhost:8542/a')"); time.sleep(1.5)
+    f.page("navigator.geolocation.getCurrentPosition(()=>{},()=>{})"); time.sleep(1.5); print("permission:",f.chrome("const p=PopupNotifications.panel, a=p.anchorNode, b=p.getBoundingClientRect(), c=a?.getBoundingClientRect(); return [p.state,a?.id,c&&[Math.round(c.x),Math.round(c.y),Math.round(c.width)]]")); f.chrome("PopupNotifications.panel.hidePopup(); PopupNotifications._currentNotifications?.slice().forEach(n=>n.remove())")
+    f.chrome("const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs'); await (await AddonManager.getAddonByID('firefox-alpenglow@mozilla.org')).enable()"); time.sleep(1.5); f.shot(S+r"\w2.png"); print("Alpenglow line:",f.chrome("return document.documentElement.hasAttribute('kneko-line')"))
+    f.chrome("const {AddonManager}=ChromeUtils.importESModule('resource://gre/modules/AddonManager.sys.mjs'); await (await AddonManager.getAddonByID('default-theme@mozilla.org')).enable(); Services.prefs.setBoolPref('kneko.window.oneLine',false)"); time.sleep(1.2); f.shot(S+r"\w3.png"); print("setting off:",f.chrome("return [document.documentElement.hasAttribute('kneko-line'),Math.round(gNavToolbox.getBoundingClientRect().height)]")); f.chrome("Services.prefs.setBoolPref('kneko.window.oneLine',true)")
+    f.chrome("gBrowser.selectedTab=gBrowser.tabs[0]"); time.sleep(2); f.shot(S+r"\w4.png")
+    print("errors",[e[:260] for e in f.chrome("return Services.console.getMessageArray().map(m=>String(m.message||m)).filter(t=>/kneko|line\\.css|look\\.css/i.test(t)&&!/xpi\\t/.test(t)).slice(-8)")])
+finally: f.stop()
