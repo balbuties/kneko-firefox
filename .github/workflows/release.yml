@@ -1,0 +1,71 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kneko-firefox
+      - uses: actions/checkout@v4
+        with:
+          repository: balbuties/kneko
+          path: kneko
+
+      - name: Pack
+        shell: bash
+        run: |
+          version=$(sed -n '1s/^# Kneko for Firefox //p' kneko-firefox/package/release-notes.md)
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then echo "The tag is not version $version"; exit 1; fi
+          python -X utf8 kneko-firefox/pack.py kneko out "$version"
+          mkdir dist && cp out/*.zip dist && cd dist && sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      # The steps of "READ ME FIRST.txt", next to the Firefox that this machine has already.
+      - id: firefox
+        uses: browser-actions/setup-firefox@v1
+        with:
+          firefox-version: latest-esr
+      - name: Try it
+        shell: bash
+        run: |
+          app=$(cygpath -u "${{ steps.firefox.outputs.firefox-path }}"); [ -d "$app" ] || app=$(dirname "$app")
+          mkdir try && unzip -q dist/*.zip -d try && cp -r try/*/files/. "$app/"
+          python -X utf8 kneko-firefox/tests/package.py "$(cygpath -w "$app")" "C:\Program Files\Mozilla Firefox\firefox.exe"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture
+          path: kneko.png
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: files
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: files
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sed 1d package/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/* --title "$(sed -n '1s/^# //p' package/release-notes.md)" --notes-file notes.md --verify-tag

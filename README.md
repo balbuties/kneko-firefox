@@ -4,6 +4,16 @@ Turns a copy of Firefox ESR into **Kneko**, a small anime themed browser that st
 extension: tabs and address in one slim bar on top, a pixel character on the new tab page with your
 bookmarks around her, tabs that go to sleep, and pages saved as study notes.
 
+## Download
+
+**[Download Kneko for Firefox](https://github.com/balbuties/kneko-firefox/releases/download/v1.0/Kneko-Firefox-1.0.zip)** (ZIP, 64-bit Windows 10 and 11), unpack it and follow
+`READ ME FIRST.txt`: you get Firefox ESR from Mozilla, install it in a new folder and copy Kneko's files into
+it. The Firefox that you use now stays as it is. Other versions are on the [download page](https://github.com/balbuties/kneko-firefox/releases).
+
+Smaller, and without Firefox: [Kneko Light](https://github.com/balbuties/kneko/releases).
+
+## Build it yourself
+
 This repository has only Kneko's own files, not Firefox. They need [Kneko Light](https://github.com/balbuties/kneko)
 in a folder next to this one's parent (`../../kneko`) and a separate copy of Firefox ESR in `../app`.
 Kneko is made from Firefox by Mozilla. It isn't made, checked or supported by Mozilla.
@@ -82,6 +92,13 @@ and width of the tabs itself, so nothing there may override `position`, `left` o
 the drop it waits for the end of the tab's transition, so `transition: none` leaves the address hidden.
 
 `design/` keeps the drafts that were not chosen.
+
+## The download
+
+`pack.py` puts the ZIP together, and `package/` has its steps and the text of the release. The tag `v1.0` on
+GitHub builds it, follows the steps in a new Firefox ESR next to a usual Firefox (`tests/package.py`) and
+publishes it. Firefox and Prism's add-on are never part of it, and neither is a script that downloads or
+opens a program: antivirus software takes that for malware.
 
 ## Tests
 

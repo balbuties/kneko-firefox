@@ -1,0 +1,85 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisableDefaultBrowserAgent": true,
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "Locked": false
+    },
+    "FirefoxHome": {
+      "Search": true,
+      "TopSites": true,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Stories": false,
+      "SponsoredStories": false,
+      "Locked": false
+    },
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "ImproveSuggest": false,
+      "Locked": false
+    },
+    "SearchEngines": {
+      "Default": "Google",
+      "Add": [
+        {
+          "Name": "Yandex",
+          "Alias": "@yandex",
+          "Method": "GET",
+          "URLTemplate": "https://yandex.com/search/?text={searchTerms}",
+          "IconURL": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23fc3f1d'/%3E%3Cpath d='M9.2 13V9.6L12 3h-1.9L8.3 7.6 6.4 3H4.5l3 6.4V13z' fill='%23fff'/%3E%3C/svg%3E"
+        }
+      ],
+      "Remove": [
+        "Bing",
+        "Perplexity",
+        "Ecosia",
+        "Qwant",
+        "eBay",
+        "Amazon.com",
+        "Wikipedia (en)"
+      ]
+    },
+    "Extensions": {
+      "Install": [
+        "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+      ]
+    },
+    "Preferences": {
+      "dom.ipc.processPrelaunch.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "dom.ipc.processCount.webIsolated": {
+        "Value": 1,
+        "Status": "default"
+      },
+      "browser.newtab.preload": {
+        "Value": false,
+        "Status": "default"
+      },
+      "network.prefetch-next": {
+        "Value": false,
+        "Status": "default"
+      },
+      "network.predictor.enabled": {
+        "Value": false,
+        "Status": "default"
+      },
+      "browser.ml.enable": {
+        "Value": false,
+        "Status": "default"
+      }
+    }
+  }
+}

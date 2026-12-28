@@ -1,0 +1,51 @@
+KNEKO FOR FIREFOX
+=================
+
+Kneko's files turn a separate copy of Firefox into Kneko. The Firefox that you
+use now stays as it is.
+
+
+Install (about 5 minutes)
+-------------------------
+
+1. Unpack this whole ZIP: right-click it, "Extract All".
+
+2. Download Firefox ESR for Windows 64-bit from Mozilla:
+   https://www.firefox.com/en-US/download/all/desktop-esr/win64/en-US/
+
+3. Open the file you downloaded and choose "Custom".
+   As the folder, enter:    C:\Kneko Firefox
+   Untick the shortcuts, so that you don't get a second "Firefox" on the desktop.
+   At the end, untick "Launch Firefox now".
+
+   IMPORTANT: use a new folder like this one. In the folder of your usual
+   Firefox, these files would turn your usual Firefox into Kneko.
+
+4. Open the folder "files" from this ZIP, select everything in it (Ctrl+A) and
+   copy it (Ctrl+C). Open C:\Kneko Firefox and paste (Ctrl+V).
+   Now kneko.cfg is next to firefox.exe.
+
+5. Open firefox.exe in C:\Kneko Firefox. The cat in the window says it worked.
+
+For an icon on the desktop: right-click firefox.exe, "Show more options",
+"Send to", "Desktop". Rename it to Kneko. For the cat: right-click the new icon,
+"Properties", "Change icon", and choose C:\Kneko Firefox\kneko\kneko.ico
+
+
+Good to know
+------------
+
+- Kneko has its own bookmarks, passwords and settings, apart from your usual
+  Firefox. "Import data" in the settings brings yours over.
+- At the first start it gets the ad blocker uBlock Origin from Mozilla's add-on
+  site. You can remove it under Add-ons like any other.
+- Firefox updates itself. For a new version of Kneko, close it and do step 4 again
+  with the new ZIP.
+- To remove it: Windows Settings, "Apps", the Mozilla Firefox ESR that you installed
+  in step 3. Then delete C:\Kneko Firefox if it is still there.
+
+
+Kneko is made from Firefox by Mozilla. It isn't made, checked or supported by
+Mozilla. Firefox is a trademark of the Mozilla Foundation.
+
+https://github.com/balbuties/kneko-firefox
