@@ -14,15 +14,18 @@ def used(folder): return os.path.exists(os.path.join(folder, "extensions.json"))
 def has_kneko(folder):
     addons = json.load(open(os.path.join(folder, "extensions.json"), encoding="utf-8"))["addons"]
     return any(a["id"] == ID and a["active"] for a in addons)
+# The program that is started may hand over to another process and end, so ask for all of this folder.
+def processes(exe, then=""):
+    ask = f"@(Get-Process firefox -ErrorAction SilentlyContinue | Where-Object Path -eq '{exe}')"
+    return int(subprocess.run(["pwsh", "-NoProfile", "-Command", f"$p = {ask}; {then}; $p.Count"], capture_output=True, text=True, check=True).stdout.split()[-1])
 def run(exe, seconds, picture=None):
-    browser = subprocess.Popen([exe]); time.sleep(seconds)
+    subprocess.Popen([exe]); time.sleep(seconds)
     if picture:
         subprocess.run(["pwsh", "-NoProfile", "-Command", "Add-Type -AssemblyName System.Windows.Forms, System.Drawing;"
             "$s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height;"
             "[Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save('" + picture + "')"], check=True)
-    assert browser.poll() is None, f"{exe} ended by itself: {browser.returncode}"
-    subprocess.run(["taskkill", "/PID", str(browser.pid), "/T"], capture_output=True); time.sleep(5)
-    subprocess.run(["taskkill", "/PID", str(browser.pid), "/T", "/F"], capture_output=True); time.sleep(2)
+    assert processes(exe, "$p | ForEach-Object { $null = $_.CloseMainWindow() }"), f"{exe} ended by itself"
+    time.sleep(6); processes(exe, "$p | Stop-Process -Force -ErrorAction SilentlyContinue"); time.sleep(2)
 
 run(OTHER, 20); before = {p for p in profiles() if used(p)}
 print("the usual Firefox:", before)

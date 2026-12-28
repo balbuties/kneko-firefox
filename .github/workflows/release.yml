@@ -37,7 +37,8 @@ jobs:
         shell: bash
         run: |
           app=$(cygpath -u "${{ steps.firefox.outputs.firefox-path }}"); [ -d "$app" ] || app=$(dirname "$app")
-          mkdir try && unzip -q dist/*.zip -d try && cp -r try/*/files/. "$app/"
+          python -m zipfile -e dist/*.zip try
+          cp -r try/*/files/. "$app/"
           python -X utf8 kneko-firefox/tests/package.py "$(cygpath -w "$app")" "C:\Program Files\Mozilla Firefox\firefox.exe"
       - if: always()
         uses: actions/upload-artifact@v4
